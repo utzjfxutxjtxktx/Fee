@@ -19,9 +19,10 @@ jobs:
           get libsdl-org/SDL release-2.30.9 SDL
           get libsdl-org/SDL_mixer release-2.8.0 SDL_mixer
           get libsdl-org/SDL_net release-2.2.0 SDL_net
-          get chocolate-doom/chocolate-doom chocolate-doom-3.1.0 chocolate-doom
+          get fabiangreffrath/crispy-doom crispy-doom-7.1 crispy-doom
+          test -f deps/crispy-doom/src/i_main.c
           curl -fL -o fd.zip https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip
-          unzip -j fd.zip '*.wad' -d app/src/main/assets
+          unzip -o -j fd.zip '*.wad' -d app/src/main/assets
       - name: Build
         run: cd build-dir && gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
